@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #16181d;
+  --color-body: #5b616b;
+  --color-muted: #8a9099;
+  --color-line: #e7e7e4;
+  --color-soft: #f6f6f4;
+  --color-coin: #e31e24;
+  --color-coin-dark: #c4161c;
+  --color-stone: #8a8a86;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 24px 60px -28px rgb(22 24 29 / 0.18);
+  --shadow-lift: 0 34px 80px -30px rgb(22 24 29 / 0.28);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility studio {
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #f3f3f0 55%, #e6e6e1 100%);
+}
+
+@utility shimmer {
+  background: linear-gradient(90deg, #f1f1ee 0%, #fafaf8 40%, #f1f1ee 80%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  [role='tab'],
+  [role='option'],
+  summary,
+  label[for],
+  select,
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance uppercase;
+  }
+  ::selection {
+    @apply bg-coin text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-coin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
